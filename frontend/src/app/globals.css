@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Mesbah Watches design tokens: black, white and the gold of the logo
+ * (#b59460, shading from #7a5e3a to #e9d3a2). Greys are neutral so only the
+ * gold carries warmth. On white the gold is taken from the logo's shadow side
+ * so small text stays readable. Components only use
+ * semantic tokens so dark mode is a token swap.
+ */
+:root {
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --surface-2: #efefef;
+  --surface-3: #e2e2e2;
+  --fg: #0a0a0a;
+  --muted: #525252;
+  --subtle: #7a7a7a;
+  --border: #e3e3e3;
+  --accent: #8a6b3a;
+  --accent-strong: #6b5230;
+  --accent-soft: #f3ecdf;
+  --inverse-bg: #000000;
+  --inverse-fg: #ffffff;
+  --inverse-muted: #a3a3a3;
+  --inverse-accent: #b59460;
+  --gold-light: #e9d3a2;
+  --gold-dark: #7a5e3a;
+  --success: #4f6b45;
+  --warning: #9a6a1f;
+  --danger: #a33a32;
+  --ring: #8a6b3a;
+  --chart-1: #b59460;
+}
+
+.dark {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #131313;
+  --surface-3: #1c1c1c;
+  --fg: #ffffff;
+  --muted: #b3b3b3;
+  --subtle: #8a8a8a;
+  --border: #222222;
+  --accent: #c8aa74;
+  --accent-strong: #e9d3a2;
+  --accent-soft: #2b2519;
+  --inverse-bg: #000000;
+  --inverse-fg: #ffffff;
+  --inverse-muted: #a3a3a3;
+  --inverse-accent: #c8aa74;
+  --success: #8fb07f;
+  --warning: #d9a85a;
+  --danger: #e07a70;
+  --ring: #c8aa74;
+  --chart-1: #c8aa74;
+}
+
+/*
+ * Back office: a neutral SaaS palette (cool grey canvas, white cards, blue
+ * accent) scoped to /admin so the storefront keeps the brand tokens. Titles
+ * use the sans face there; the serif is a storefront voice.
+ */
+.admin-theme {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --surface-3: #e5e7eb;
+  --fg: #111827;
+  --muted: #4b5563;
+  --subtle: #8b919c;
+  --border: #eaecf0;
+  --accent: #2f6bff;
+  --accent-strong: #1f54e0;
+  --accent-soft: #ebf1ff;
+  --success: #16a34a;
+  --warning: #ea8a1a;
+  --danger: #e5484d;
+  --ring: #2f6bff;
+  --chart-1: #2f6bff;
+  --chart-2: #22a55b;
+  --chart-3: #f08c2e;
+  --font-cormorant: var(--font-inter);
+}
+
+.dark .admin-theme {
+  --bg: #0b0d12;
+  --surface: #13161d;
+  --surface-2: #1b1f28;
+  --surface-3: #262b36;
+  --fg: #eef0f4;
+  --muted: #a6adba;
+  --subtle: #737a88;
+  --border: #242934;
+  --accent: #5b8cff;
+  --accent-strong: #86a9ff;
+  --accent-soft: #1a2442;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --ring: #5b8cff;
+  --chart-1: #5b8cff;
+  --chart-2: #4ade80;
+  --chart-3: #fbab5b;
+}
+
+.admin-theme .font-display {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* The logo gold itself reads well on the black sections. */
+.bg-inverse {
+  --accent: var(--inverse-accent);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-inverse: var(--inverse-bg);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-accent: var(--inverse-accent);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * The page grid, shared with the floating navbar: content edges line up with
+   * the bar's edges at every width. --gutter is exposed so edge-to-edge scrollers
+   * inside a container can bleed by exactly one gutter.
+   */
+  .container-luxe {
+    --gutter: 0.75rem;
+    width: 100%;
+    max-width: calc(88rem + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+
+    @media (width >= 40rem) {
+      --gutter: 1rem;
+    }
+    @media (width >= 64rem) {
+      --gutter: 1.5rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .prose-luxe {
+    color: var(--fg);
+    line-height: 1.75;
+  }
+  .prose-luxe h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin: 2.25rem 0 0.75rem;
+  }
+  .prose-luxe h3 {
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .prose-luxe p,
+  .prose-luxe ul,
+  .prose-luxe ol {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+  .prose-luxe ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-luxe ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-luxe strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .prose-luxe a {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-luxe em {
+    color: var(--subtle);
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* A small bounce for icons that confirm an action (heart filled, item added). */
+@keyframes pop {
+  0% {
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.2;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes reel-shine {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(120%) skewX(-12deg);
+  }
+}
+
+@keyframes story-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  28%,
+  100% {
+    transform: translateX(100%);
+  }
+}
