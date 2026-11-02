@@ -27,9 +27,9 @@ export function RegisterForm() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await registerUser({ ...values, phone: values.phone || null });
-      await Promise.all([reloadCart(true), syncWishlist()]);
       toast.success("Votre compte est créé. Bienvenue !");
       router.replace(redirect);
+      void Promise.all([reloadCart(true), syncWishlist()]);
     } catch (error) {
       if (error instanceof ApiError) Object.entries(error.errors).forEach(([k, v]) => setError(k as keyof Values, { message: v[0] }));
       toast.error(errorMessage(error));

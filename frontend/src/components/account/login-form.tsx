@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -23,13 +24,18 @@ export function LoginForm() {
   const syncWishlist = useWishlist((s) => s.sync);
   const { register, handleSubmit, formState, setError } = useForm<z.infer<typeof loginSchema>>({ resolver: zodResolver(loginSchema) });
 
+  // Warm the destination while the visitor types, so the redirect is instant.
+  useEffect(() => {
+    router.prefetch(redirect);
+  }, [router, redirect]);
+
   const onSubmit = handleSubmit(async ({ email, password }) => {
     try {
       const user = await login(email, password);
-      await Promise.all([reloadCart(true), syncWishlist()]);
       toast.success(`Bienvenue ${user.name.split(" ")[0]} !`);
       router.replace(redirect);
-      router.refresh();
+      // Cart merge and wishlist sync finish in the background; the stores update when they land.
+      void Promise.all([reloadCart(true), syncWishlist()]);
     } catch (error) {
       if (error instanceof ApiError && error.field("email")) setError("email", { message: error.field("email") });
       else toast.error(errorMessage(error));

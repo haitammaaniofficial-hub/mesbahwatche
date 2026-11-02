@@ -28,11 +28,12 @@ export function AccountShell({ children }: { children: ReactNode }) {
   }, [load, router, pathname]);
 
   return (
-    <div className="container-luxe grid gap-10 py-10 md:py-16 lg:grid-cols-[15rem_1fr] lg:gap-16">
-      <aside>
+    <div className="container-luxe grid grid-cols-1 gap-6 py-8 md:gap-10 md:py-16 lg:grid-cols-[15rem_1fr] lg:gap-16">
+      {/* min-w-0 lets the tab row scroll instead of widening the grid column past the screen. */}
+      <aside className="min-w-0">
         <p className="eyebrow text-accent">Mon compte</p>
         <p className="mt-2 font-display text-2xl">{user ? `Bonjour ${user.name.split(" ")[0]}` : " "}</p>
-        <nav aria-label="Espace client" className="scrollbar-none -mx-(--gutter) mt-6 flex gap-1 overflow-x-auto px-(--gutter) lg:mx-0 lg:flex-col lg:px-0">
+        <nav aria-label="Espace client" className="scrollbar-none -mx-(--gutter) mt-4 flex gap-1 overflow-x-auto px-(--gutter) [mask-image:linear-gradient(to_right,black_85%,transparent)] md:mt-6 lg:mx-0 lg:flex-col lg:px-0 lg:[mask-image:none]">
           {NAV.map(({ href, label, icon: Icon }) => {
             const active = href === "/compte" ? pathname === href : pathname.startsWith(href);
             return (
