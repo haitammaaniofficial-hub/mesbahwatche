@@ -41,7 +41,7 @@ const placements = [
 ];
 
 export function Hero({ banner }: { banner?: Banner }) {
-  const title = banner?.title ?? "Le temps de se faire plaisir";
+  const title = banner?.title ?? "L’élégance à offrir, ou à s’offrir.";
   return (
     <section>
       {/*
@@ -69,7 +69,7 @@ export function Hero({ banner }: { banner?: Banner }) {
             </span>
           </p>
           <h1 className="font-display mx-auto mt-5 max-w-2xl text-[2.6rem] leading-[1.02] font-medium tracking-[-0.01em] text-balance sm:text-5xl md:text-6xl lg:mt-7 lg:max-w-4xl xl:text-7xl">
-            {title.split(/(faire plaisir)/i).map((part, i) =>
+            {title.split(/(s[’']offrir)/i).map((part, i) =>
               i % 2 ? (
                 <span key={i} className="text-accent">
                   {part}

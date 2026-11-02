@@ -34,7 +34,7 @@ class ContentSeeder extends Seeder
         Banner::query()->create([
             'placement' => 'hero',
             'eyebrow' => 'Offre 1+1=3 · le 3ème offert',
-            'title' => 'Le temps de se faire plaisir',
+            'title' => 'L’élégance à offrir, ou à s’offrir.',
             'subtitle' => 'Montres, sacs et accessoires choisis avec soin — et des coffrets prêts à offrir.',
             'cta_label' => 'Découvrir la boutique',
             'cta_url' => '/boutique',
