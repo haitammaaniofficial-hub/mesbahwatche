@@ -190,7 +190,7 @@ async function ProductContent({ params }: { params: PageProps<"/produit/[slug]">
           <div className="container-luxe">
             <p className="eyebrow text-accent">Dans ce pack</p>
             <h2 className="mt-3 font-display text-3xl md:text-4xl">Les pièces réunies</h2>
-            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+            <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10 lg:grid-cols-3">
               {product.pack_items.map(
                 (item, i) =>
                   item.product && (

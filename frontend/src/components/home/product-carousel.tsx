@@ -53,8 +53,8 @@ export function ProductCarousel({ products, label }: { products: ProductCardType
           onBreakpoint={sync}
           onLock={sync}
           onUnlock={sync}
-          // One whole card and half of the next, so the row reads as something to swipe.
-          slidesPerView={1.5}
+          // One whole card and a sliver of the next, so the row reads as something to swipe.
+          slidesPerView={1.15}
           spaceBetween={12}
           speed={650}
           // A flick carries on with momentum, then settles on the nearest card instead of stopping half-way.
@@ -65,7 +65,7 @@ export function ProductCarousel({ products, label }: { products: ProductCardType
           threshold={4}
           resistanceRatio={0.5}
           grabCursor
-          breakpoints={{ 768: { slidesPerView: 2.5, spaceBetween: 24 }, 1024: { slidesPerView: 3.5, spaceBetween: 24 } }}
+          breakpoints={{ 640: { slidesPerView: 1.8, spaceBetween: 20 }, 768: { slidesPerView: 2.2, spaceBetween: 24 }, 1024: { slidesPerView: 3.2, spaceBetween: 24 } }}
           // The row lives in a tab panel that starts hidden: re-measure when it is shown.
           observer
           observeParents

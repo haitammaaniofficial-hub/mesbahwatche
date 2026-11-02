@@ -19,7 +19,7 @@ export function FeaturedCollection({ collection, products }: { collection: Colle
             Explorer la collection
           </ButtonLink>
         </div>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10">
           {products.slice(0, 4).map((p) => (
             <li key={p.id}>
               <ProductCard product={p} />

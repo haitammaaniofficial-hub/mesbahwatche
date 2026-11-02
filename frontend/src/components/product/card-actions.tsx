@@ -11,22 +11,26 @@ import { WishlistButton } from "./wishlist-button";
 // The cart takes the rest of the row: the bigger target is the one we want tapped. A light glint crosses
 // it when the card is hovered, drawing the eye to it without moving anything.
 const CART = cn(
-  "relative h-10 min-w-0 flex-1 overflow-hidden px-0 bg-accent-strong text-white hover:bg-accent dark:text-inverse",
+  "relative h-11 min-w-0 flex-1 overflow-hidden px-0 bg-accent-strong text-white hover:bg-accent dark:text-inverse",
   "before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent",
   "motion-safe:group-hover:before:animate-[reel-shine_0.9s_ease-out]",
 );
 const HEART =
-  "size-10 shrink-0 rounded-lg border border-border bg-surface text-fg backdrop-blur-none hover:border-accent-strong hover:bg-accent-soft";
+  "size-11 shrink-0 rounded-lg border border-border bg-surface text-fg backdrop-blur-none hover:border-accent-strong hover:bg-accent-soft [&_svg]:size-5";
+const ICON = "size-5";
 
-/** Favourite and add-to-cart icons; products with options send the shopper to their page to pick them. */
+/** Favourite and add-to-cart icons; products with a choice to make send the shopper to their page to pick it. */
 export function CardActions({
   product,
   onSelect,
   removable = false,
+  className,
 }: {
   product: ProductCard;
   onSelect?: () => void;
   removable?: boolean;
+  /** Sizes the row; the cart stretches to fill whatever width it is given. */
+  className?: string;
 }) {
   const add = useCart((s) => s.add);
   const [busy, setBusy] = useState(false);
@@ -42,26 +46,16 @@ export function CardActions({
   async function addToCart() {
     onSelect?.();
     setBusy(true);
-    const ok = await add(product.default_variant_id!, 1, {
-      name: product.name,
-      price: product.price,
-    });
+    const ok = await add(product.default_variant_id!, 1, { name: product.name, price: product.price });
     setBusy(false);
     setAdded(ok);
   }
 
-  const heart = (
-    <WishlistButton
-      productId={product.id}
-      name={product.name}
-      variant={removable ? "remove" : "toggle"}
-      className={HEART}
-    />
-  );
+  const heart = <WishlistButton productId={product.id} name={product.name} variant={removable ? "remove" : "toggle"} className={HEART} />;
 
   if (product.default_variant_id === null && product.in_stock) {
     return (
-      <div className="flex gap-2">
+      <div className={cn("flex gap-2", className)}>
         {heart}
         <ButtonLink
           href={`/produit/${product.slug}`}
@@ -72,14 +66,14 @@ export function CardActions({
           aria-label={`Choisir les options de ${product.name}`}
           title="Choisir les options"
         >
-          <ShoppingCartPlus className="size-5" strokeWidth={1.75} aria-hidden="true" />
+          <ShoppingCartPlus className={ICON} strokeWidth={1.75} aria-hidden="true" />
         </ButtonLink>
       </div>
     );
   }
 
   return (
-    <div className="flex gap-2">
+    <div className={cn("flex gap-2", className)}>
       {heart}
       <Button
         variant="ghost"
@@ -87,22 +81,14 @@ export function CardActions({
         className={cn(CART, added && "bg-success hover:bg-success")}
         disabled={!product.in_stock || busy}
         loading={busy}
-        aria-label={
-          product.in_stock
-            ? `Ajouter ${product.name} au panier`
-            : `${product.name} : rupture de stock`
-        }
+        aria-label={product.in_stock ? `Ajouter ${product.name} au panier` : `${product.name} : rupture de stock`}
         title={product.in_stock ? "Ajouter au panier" : "Rupture de stock"}
         onClick={addToCart}
       >
         {busy ? null : added ? (
-          <Check
-            className="size-5 motion-safe:animate-[pop_0.45s_ease-out]"
-            strokeWidth={2.25}
-            aria-hidden="true"
-          />
+          <Check className={cn(ICON, "motion-safe:animate-[pop_0.45s_ease-out]")} strokeWidth={2.25} aria-hidden="true" />
         ) : (
-          <ShoppingCartPlus className="size-5" strokeWidth={1.75} aria-hidden="true" />
+          <ShoppingCartPlus className={ICON} strokeWidth={1.75} aria-hidden="true" />
         )}
       </Button>
       <span className="sr-only" role="status">

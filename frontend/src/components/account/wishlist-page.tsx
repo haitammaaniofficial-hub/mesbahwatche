@@ -35,7 +35,7 @@ export function WishlistPage() {
     return <EmptyState icon={Heart} title="Aucun favori pour le moment" description="Touchez le cœur sur un produit pour le retrouver ici." action={<ButtonLink href="/boutique">Explorer la boutique</ButtonLink>} />;
   }
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10 lg:grid-cols-3">
       {visible.map((p) => (
         <li key={p.id}>
           <ProductCard product={p} removable />

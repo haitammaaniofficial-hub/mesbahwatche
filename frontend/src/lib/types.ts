@@ -44,6 +44,7 @@ export interface ProductCard {
   type: ProductType;
   gender: Gender;
   short_description: string | null;
+  brand_name: string | null;
   price: number | null;
   compare_at_price: number | null;
   has_price_range: boolean;

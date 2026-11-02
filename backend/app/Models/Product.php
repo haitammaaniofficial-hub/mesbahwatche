@@ -118,6 +118,7 @@ class Product extends Model
     {
         $query->with([
             'images',
+            'brand:id,name',
             'variants' => fn ($q) => $q->where('is_active', true),
         ])->withMin(['variants as min_price' => fn ($q) => $q->where('is_active', true)], 'price');
     }

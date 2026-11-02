@@ -128,12 +128,12 @@ export function WeeklyDeals({ products }: { products: ProductCard[] }) {
                   }}
                   onSlideChange={syncEdges}
                   onResize={syncEdges}
-                  slidesPerView={1.6}
+                  slidesPerView={1.15}
                   spaceBetween={16}
                   speed={500}
                   breakpoints={{
-                    640: { slidesPerView: 2.4, spaceBetween: 16 },
-                    768: { slidesPerView: 3, spaceBetween: 20 },
+                    640: { slidesPerView: 1.8, spaceBetween: 16 },
+                    768: { slidesPerView: 2.2, spaceBetween: 20 },
                   }}
                   keyboard={{ enabled: true, onlyInViewport: true }}
                   a11y={{

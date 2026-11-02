@@ -23,6 +23,7 @@ class ProductCardResource extends JsonResource
             'type' => $this->type->value,
             'gender' => $this->gender->value,
             'short_description' => $this->short_description,
+            'brand_name' => $this->relationLoaded('brand') ? $this->brand?->name : null,
             'price' => Concerns::money($cheapest?->price ?? $this->min_price),
             'compare_at_price' => $cheapest?->isOnSale() ? Concerns::money($cheapest->compare_at_price) : null,
             'has_price_range' => $variants->pluck('price')->map(fn ($p) => (float) $p)->unique()->count() > 1,

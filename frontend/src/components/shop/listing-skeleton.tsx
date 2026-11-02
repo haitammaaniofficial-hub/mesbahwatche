@@ -13,7 +13,7 @@ export function ListingSkeleton() {
           <Skeleton className="h-5 w-24" />
           <Skeleton className="h-9 w-40" />
         </div>
-        <ProductGridSkeleton count={8} />
+        <ProductGridSkeleton count={9} />
       </div>
     </div>
   );
