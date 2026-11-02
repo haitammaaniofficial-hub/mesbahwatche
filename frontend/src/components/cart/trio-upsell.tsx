@@ -87,7 +87,7 @@ export function TrioProgress({ cart, className, onCheckout }: { cart: Cart; clas
   }
 
   async function pick(value: TrioPick) {
-    const ok = await add(value.variantId, 1, { name: value.product.name, price: value.price, openDrawer: false });
+    const ok = await add(value.variantId, 1, { name: value.product.name, price: value.price });
     if (ok) setAdded(value.product.name);
     const updated = useCart.getState().cart;
     // The picker stays open on the next slot and closes once the trio is complete.

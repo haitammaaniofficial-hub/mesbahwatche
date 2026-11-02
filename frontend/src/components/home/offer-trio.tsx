@@ -68,7 +68,7 @@ export function OfferTrio({
   async function orderTrio() {
     setAdding(true);
     for (const pick of picks) {
-      if (!pick || !(await add(pick.variantId, 1, { name: pick.product.name, price: pick.price, openDrawer: false }))) {
+      if (!pick || !(await add(pick.variantId, 1, { name: pick.product.name, price: pick.price }))) {
         setAdding(false);
         return;
       }

@@ -52,7 +52,7 @@ function VariantOptions({ item, product }: { item: CartLine; product: Product })
     const next = findVariant(product.variants, { ...current!.options, [name]: value }) ?? product.variants.find((v) => v.options?.[name] === value && v.in_stock);
     if (!next || next.id === item.variant_id) return;
     // Add first, then remove, so the cart is never empty in between.
-    if (await add(next.id, item.quantity, { name: product.name, price: next.price, openDrawer: false })) await remove(item.id);
+    if (await add(next.id, item.quantity, { name: product.name, price: next.price })) await remove(item.id);
   }
 
   return (

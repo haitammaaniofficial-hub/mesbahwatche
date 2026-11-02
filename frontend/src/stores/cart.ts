@@ -13,7 +13,7 @@ interface CartState {
   pending: boolean;
   drawerOpen: boolean;
   load: (force?: boolean) => Promise<void>;
-  add: (variantId: number, quantity?: number, meta?: { name?: string; price?: number | null; openDrawer?: boolean }) => Promise<boolean>;
+  add: (variantId: number, quantity?: number, meta?: { name?: string; price?: number | null }) => Promise<boolean>;
   update: (itemId: number, quantity: number) => Promise<void>;
   remove: (itemId: number) => Promise<void>;
   applyCoupon: (code: string) => Promise<string | null>;
@@ -59,7 +59,6 @@ export const useCart = create<CartState>((set, get) => {
     add: async (variantId, quantity = 1, meta) => {
       const ok = await mutate(() => api.post<CartResponse>("/cart/items", { variant_id: variantId, quantity }));
       if (ok) {
-        if (meta?.openDrawer !== false) set({ drawerOpen: true });
         track("add_to_cart", {
           content_ids: [String(variantId)],
           value: (meta?.price ?? 0) * quantity,

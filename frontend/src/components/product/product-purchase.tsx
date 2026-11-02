@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 import { CompactCountdown } from "@/components/offer/countdown";
 import { InstagramColorIcon, WhatsAppColorIcon } from "@/components/layout/social-icons";
 import { Button } from "@/components/ui/button";
@@ -76,19 +77,19 @@ export function ProductPurchase({
     return Boolean(v?.in_stock);
   }
 
-  /** Adds this piece, then the extra picks of the 1+1=3 offer; the drawer opens once, on the last one. */
+  /** Adds this piece, then the extra picks of the 1+1=3 offer; the cart stays closed until the shopper opens it. */
   async function addToCart(buyNow = false) {
     if (!variant) return;
     const lines = [
       { id: variant.id, qty, name: product.name, price: variant.price },
       ...picked.map((e) => ({ id: e.variantId, qty: 1, name: e.product.name, price: e.price })),
     ];
-    for (const [i, line] of lines.entries()) {
-      const last = i === lines.length - 1;
-      if (!(await add(line.id, line.qty, { name: line.name, price: line.price, openDrawer: last && !buyNow }))) return;
+    for (const line of lines) {
+      if (!(await add(line.id, line.qty, { name: line.name, price: line.price }))) return;
     }
     setExtras([]);
     if (buyNow) router.push("/commande");
+    else toast.success("Ajouté au panier", { description: product.name });
   }
 
   const wa = whatsappLink(
